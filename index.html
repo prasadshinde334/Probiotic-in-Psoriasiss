@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probiotics in Psoriasis – Prasad Shinde</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --emerald: #0D5C4A;
+    --emerald-mid: #157a62;
+    --emerald-light: #1fa882;
+    --sage: #A8C5A0;
+    --cream: #F9F5EE;
+    --warm-white: #FEFCF8;
+    --amber: #C9882A;
+    --amber-light: #E8A93A;
+    --charcoal: #1C1C1C;
+    --mid-gray: #555;
+    --light-gray: #e8e2d9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--charcoal); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,92,74,0.97); backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem; height: 58px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .nav-brand { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--sage); letter-spacing: 0.14em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 0.2rem; }
+  .nav-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 4px; transition: all 0.2s; }
+  .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.1); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; background: var(--emerald);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 7rem 2rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 10% 80%, rgba(168,197,160,0.14) 0%, transparent 50%),
+                radial-gradient(circle at 90% 15%, rgba(201,136,42,0.11) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(31,168,130,0.06) 0%, transparent 65%);
+  }
+  .hero-cells { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .cell { position: absolute; border-radius: 50%; border: 1px solid rgba(168,197,160,0.16); animation: drift linear infinite; }
+  @keyframes drift { 0%{transform:translateY(110vh) scale(0.8);opacity:0} 10%{opacity:0.8} 90%{opacity:0.3} 100%{transform:translateY(-20vh) scale(1.2);opacity:0} }
+  .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--amber-light); margin-bottom: 1.8rem; display: flex; align-items: center; gap: 0.8rem; }
+  .hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 36px; height: 1px; background: var(--amber-light); opacity: 0.5; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4.8vw, 3.8rem); font-weight: 900; color: #fff; line-height: 1.13; max-width: 880px; margin-bottom: 1.2rem; }
+  .hero-title em { color: var(--amber-light); font-style: italic; }
+  .hero-subtitle { font-size: 1rem; color: rgba(255,255,255,0.6); margin-bottom: 3rem; letter-spacing: 0.03em; }
+  .hero-presenter { display: inline-flex; align-items: center; gap: 1.2rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 60px; padding: 0.75rem 1.8rem; }
+  .presenter-dot { width: 36px; height: 36px; background: linear-gradient(135deg, var(--amber), var(--amber-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 0.95rem; color: #fff; }
+  .presenter-name { font-size: 0.9rem; font-weight: 600; color: #fff; }
+  .presenter-role { font-size: 0.7rem; color: rgba(255,255,255,0.45); letter-spacing: 0.06em; }
+  .hero-scroll { position: absolute; bottom: 2.2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.35rem; color: rgba(255,255,255,0.28); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; animation: bounce 2.2s ease-in-out infinite; }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(7px)} }
+
+  /* SHARED */
+  .band { width: 100%; }
+  .inner { max-width: 1100px; margin: 0 auto; padding: 6rem 2rem; }
+  .sec-label { font-family: 'DM Mono', monospace; font-size: 0.67rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--emerald-light); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.55rem; }
+  .sec-label::before { content: ''; display: inline-block; width: 22px; height: 2px; background: var(--emerald-light); border-radius: 2px; }
+  .sec-label.light { color: var(--sage); }
+  .sec-label.light::before { background: var(--sage); }
+  .sec-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.2vw, 2.7rem); font-weight: 700; line-height: 1.18; color: var(--charcoal); margin-bottom: 1rem; }
+  .sec-title em { color: var(--emerald); font-style: italic; }
+  .sec-title.on-dark { color: #fff; }
+  .sec-title.on-dark em { color: var(--amber-light); }
+  .sec-lead { font-size: 1rem; color: var(--mid-gray); max-width: 640px; line-height: 1.75; margin-bottom: 3rem; }
+  .sec-lead.on-dark { color: rgba(255,255,255,0.6); }
+  .cite { font-family: 'DM Mono', monospace; font-size: 0.63rem; color: var(--mid-gray); opacity: 0.5; margin-top: 1.2rem; line-height: 1.6; }
+  .cite.on-dark { color: rgba(255,255,255,0.25); opacity: 1; }
+
+  /* DISEASE */
+  .disease-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.4rem; margin-bottom: 2.5rem; }
+  .disease-card { background: #fff; border-radius: 16px; padding: 2rem; border: 1px solid var(--light-gray); position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+  .disease-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--emerald), var(--emerald-light)); }
+  .disease-card:hover { transform: translateY(-4px); box-shadow: 0 14px 38px rgba(13,92,74,0.09); }
+  .dc-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(13,92,74,0.07); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 1rem; }
+  .dc-title { font-size: 0.78rem; font-weight: 700; color: var(--emerald); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.5rem; }
+  .dc-text { font-size: 0.87rem; color: var(--mid-gray); line-height: 1.72; }
+  .cytokine-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+  .ctag-label { font-size: 0.8rem; color: var(--mid-gray); }
+  .ctag { background: var(--emerald); color: #fff; font-family: 'DM Mono', monospace; font-size: 0.76rem; padding: 0.28rem 0.75rem; border-radius: 4px; letter-spacing: 0.04em; }
+
+  /* BURDEN */
+  .burden-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .stat-block { background: var(--emerald); border-radius: 20px; padding: 3rem; color: #fff; position: relative; overflow: hidden; }
+  .stat-block::after { content: ''; position: absolute; bottom: -28px; right: -28px; width: 110px; height: 110px; border-radius: 50%; background: rgba(255,255,255,0.05); }
+  .stat-block.amber { background: linear-gradient(135deg, #7A430A, var(--amber)); }
+  .stat-label { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; margin-bottom: 0.4rem; }
+  .stat-number { font-family: 'Playfair Display', serif; font-size: 3.4rem; font-weight: 900; line-height: 1; margin-bottom: 0.3rem; }
+  .stat-unit { font-size: 1.4rem; opacity: 0.65; }
+  .stat-sub { font-size: 0.87rem; opacity: 0.62; line-height: 1.6; margin-top: 0.8rem; }
+  .stat-cite { font-family: 'DM Mono', monospace; font-size: 0.62rem; opacity: 0.38; margin-top: 1.4rem; line-height: 1.5; }
+
+  /* COMORBIDITIES */
+  .comorbidity-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.4rem; }
+  .comorbidity-card { background: #fff; border-radius: 16px; padding: 2.2rem; border: 1px solid var(--light-gray); text-align: center; transition: transform 0.3s, box-shadow 0.3s; }
+  .comorbidity-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.06); }
+  .cc-icon { font-size: 2.2rem; display: block; margin-bottom: 0.9rem; }
+  .cc-name { font-family: 'Playfair Display', serif; font-size: 1.12rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .cc-desc { font-size: 0.85rem; color: var(--mid-gray); line-height: 1.65; }
+  .cc-badge { display: inline-block; margin-top: 0.9rem; background: rgba(13,92,74,0.08); color: var(--emerald); font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.7rem; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* GUT–SKIN AXIS */
+  .axis-flow { display: grid; grid-template-columns: repeat(5,1fr); gap: 0; margin-bottom: 3rem; }
+  .axis-node { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 1.4rem 0.9rem; text-align: center; }
+  .axis-arrow { display: flex; align-items: center; justify-content: center; color: var(--emerald-light); font-size: 1.4rem; }
+  .axis-icon { font-size: 1.9rem; display: block; margin-bottom: 0.55rem; }
+  .axis-label { font-size: 0.78rem; font-weight: 600; color: #fff; margin-bottom: 0.3rem; }
+  .axis-sublabel { font-size: 0.69rem; color: rgba(255,255,255,0.42); line-height: 1.5; }
+  .emerging-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .emerging-item { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-left: 3px solid var(--emerald-light); border-radius: 0 10px 10px 0; padding: 1rem 1.2rem; font-size: 0.88rem; color: rgba(255,255,255,0.78); line-height: 1.65; }
+
+  /* MECHANISMS */
+  .mechanism-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.4rem; }
+  .mechanism-card { background: #fff; border-radius: 16px; padding: 2rem; border: 1px solid var(--light-gray); display: flex; gap: 1.2rem; align-items: flex-start; transition: transform 0.3s, box-shadow 0.3s; }
+  .mechanism-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.06); }
+  .mc-num { width: 40px; height: 40px; flex-shrink: 0; background: linear-gradient(135deg, var(--emerald), var(--emerald-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 0.8rem; font-weight: 600; color: #fff; }
+  .mc-title { font-size: 0.9rem; font-weight: 700; color: var(--charcoal); margin-bottom: 0.4rem; }
+  .mc-text { font-size: 0.84rem; color: var(--mid-gray); line-height: 1.7; }
+
+  /* STRAINS */
+  .strains-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; }
+  .strain-card { background: #fff; border-radius: 14px; padding: 1.5rem; border: 1px solid var(--light-gray); display: flex; gap: 1rem; align-items: flex-start; transition: transform 0.25s, box-shadow 0.25s; }
+  .strain-card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0,0,0,0.06); }
+  .strain-num { background: var(--emerald); color: #fff; width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 0.76rem; font-weight: 600; }
+  .strain-genus { font-size: 0.7rem; color: var(--emerald); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.25rem; }
+  .strain-name { font-size: 0.87rem; font-weight: 600; color: var(--charcoal); font-style: italic; }
+
+  /* EVIDENCE */
+  .evidence-tabs { display: flex; gap: 0.5rem; margin-bottom: 2.2rem; flex-wrap: wrap; }
+  .etab { padding: 0.55rem 1.3rem; border-radius: 30px; border: 1.5px solid rgba(255,255,255,0.15); background: transparent; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: all 0.22s; color: rgba(255,255,255,0.55); }
+  .etab.active, .etab:hover { background: var(--emerald-light); border-color: var(--emerald-light); color: #fff; }
+  .trial-panel { display: none; }
+  .trial-panel.active { display: block; }
+  .trial-header { background: linear-gradient(135deg, var(--emerald), var(--emerald-mid)); border-radius: 16px 16px 0 0; padding: 2rem; display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; color: #fff; }
+  .th-label { font-size: 0.67rem; opacity: 0.6; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3rem; }
+  .th-value { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; }
+  .trial-body { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-top: none; border-radius: 0 0 16px 16px; padding: 2rem; }
+  .trial-outcome { font-size: 0.92rem; color: rgba(255,255,255,0.72); line-height: 1.82; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .trial-bars { display: flex; flex-direction: column; gap: 1.2rem; }
+  .tbar-header { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.8); margin-bottom: 0.4rem; }
+  .tbar-track { height: 9px; background: rgba(255,255,255,0.1); border-radius: 6px; overflow: hidden; }
+  .tbar-fill { height: 100%; border-radius: 6px; transition: width 1.1s ease; }
+  .fill-emerald { background: linear-gradient(90deg, var(--emerald), var(--emerald-light)); }
+  .fill-amber { background: linear-gradient(90deg, #9d6520, var(--amber-light)); }
+  .tbar-sub { font-size: 0.7rem; color: rgba(255,255,255,0.38); margin-top: 0.3rem; }
+  .trial-cite { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: rgba(255,255,255,0.25); margin-top: 1.8rem; line-height: 1.6; }
+
+  /* FORMULATIONS */
+  .formulation-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.2rem; }
+  .form-card { background: #fff; border: 1px solid var(--light-gray); border-radius: 14px; padding: 1.6rem; text-align: center; transition: transform 0.25s, box-shadow 0.25s; }
+  .form-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.06); }
+  .form-logo { width: 54px; height: 54px; border-radius: 12px; background: linear-gradient(135deg, var(--emerald), var(--emerald-light)); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.4rem; color: #fff; }
+  .form-name { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.28rem; color: var(--charcoal); }
+  .form-type { font-size: 0.7rem; color: var(--emerald); text-transform: uppercase; letter-spacing: 0.07em; font-weight: 700; margin-bottom: 0.5rem; }
+  .form-strains { font-size: 0.78rem; color: var(--mid-gray); line-height: 1.55; font-style: italic; }
+
+  /* SUMMARY */
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem; }
+  .summary-col { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 2rem; }
+  .summary-col-title { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber-light); margin-bottom: 1.2rem; }
+  .summary-list { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; }
+  .summary-list li { display: flex; gap: 0.75rem; font-size: 0.88rem; color: rgba(255,255,255,0.78); line-height: 1.65; }
+  .summary-list li .icon { flex-shrink: 0; color: var(--emerald-light); margin-top: 1px; }
+  .conclusion-banner { background: rgba(201,136,42,0.14); border: 1px solid rgba(201,136,42,0.28); border-radius: 16px; padding: 2.2rem; text-align: center; }
+  .cb-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-style: italic; color: var(--amber-light); margin-bottom: 0.7rem; }
+  .cb-text { font-size: 0.9rem; color: rgba(255,255,255,0.65); line-height: 1.82; max-width: 720px; margin: 0 auto; }
+
+  footer { background: #111; padding: 1.8rem; text-align: center; font-family: 'DM Mono', monospace; font-size: 0.66rem; color: rgba(255,255,255,0.22); letter-spacing: 0.1em; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    nav { padding: 0 1.4rem; }
+    .disease-grid, .comorbidity-cards, .strains-grid { grid-template-columns: 1fr 1fr; }
+    .axis-flow { grid-template-columns: 1fr 1fr; }
+    .axis-arrow { display: none; }
+    .burden-stats, .summary-grid, .mechanism-grid, .emerging-list { grid-template-columns: 1fr; }
+    .trial-header { grid-template-columns: 1fr; }
+    .formulation-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .disease-grid, .comorbidity-cards, .strains-grid, .formulation-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Probiotics × Psoriasis</div>
+  <div class="nav-links">
+    <a href="#disease">Disease</a>
+    <a href="#burden">Burden</a>
+    <a href="#comorbidities">Impact</a>
+    <a href="#gutaxis">Gut–Skin</a>
+    <a href="#mechanisms">Mechanisms</a>
+    <a href="#strains">Strains</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#formulations">Formulations</a>
+    <a href="#summary">Summary</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-cells" id="cells"></div>
+  <div class="hero-eyebrow">Clinical Review · Dermatopharmacology</div>
+  <h1 class="hero-title">Probiotics in Psoriasis:<br><em>Exploring Immune Modulation</em><br>Through the Gut–Skin Axis</h1>
+  <p class="hero-subtitle">A comprehensive review of pathogenesis, microbiota dysbiosis, and therapeutic evidence</p>
+  <div class="hero-presenter">
+    <div class="presenter-dot">PS</div>
+    <div>
+      <div class="presenter-name">Prasad Shinde</div>
+      <div class="presenter-role">Presenter · Dermatopharmacology Review</div>
+    </div>
+  </div>
+  <div class="hero-scroll">↓<br><span style="font-size:0.58rem;letter-spacing:0.18em;">scroll</span></div>
+</section>
+
+<!-- DISEASE OVERVIEW -->
+<div id="disease" class="band" style="background:var(--warm-white);">
+  <div class="inner">
+    <div class="sec-label reveal">Section 01</div>
+    <h2 class="sec-title reveal">What is <em>Psoriasis?</em></h2>
+    <p class="sec-lead reveal">A chronic immune-mediated systemic inflammatory disorder characterized by aberrant keratinocyte proliferation and dysregulated cytokine cascades — far more than a skin condition.</p>
+    <div class="disease-grid">
+      <div class="disease-card reveal">
+        <div class="dc-icon">🔬</div>
+        <div class="dc-title">Pathomechanism</div>
+        <div class="dc-text">Driven by aberrant activation of T-helper cells (Th1, Th17) and innate immune responses, resulting in uncontrolled cutaneous and systemic inflammation via a complex cytokine network.</div>
+      </div>
+      <div class="disease-card reveal">
+        <div class="dc-icon">🧬</div>
+        <div class="dc-title">Cellular Basis</div>
+        <div class="dc-text">Characterized by keratinocyte hyperproliferation with markedly reduced epidermal turnover from 28 days to 3–5 days, producing the hallmark thickened erythematous scaly plaques.</div>
+      </div>
+      <div class="disease-card reveal">
+        <div class="dc-icon">⚕️</div>
+        <div class="dc-title">Systemic Nature</div>
+        <div class="dc-text">Now recognized as a systemic inflammatory disorder associated with multiple serious comorbidities including psoriatic arthritis, cardiovascular disease, and metabolic syndrome.</div>
+      </div>
+    </div>
+    <div class="cytokine-row reveal">
+      <span class="ctag-label">Key driving cytokines:</span>
+      <span class="ctag">IL-17A</span>
+      <span class="ctag">IL-17F</span>
+      <span class="ctag">IL-23</span>
+      <span class="ctag">TNF-α</span>
+      <span class="ctag">IL-1β</span>
+      <span class="ctag">IFN-γ</span>
+      <span class="ctag">IL-22</span>
+    </div>
+    <p class="cite reveal">World Health Organization. Global Report on Psoriasis. 2016.</p>
+  </div>
+</div>
+
+<!-- BURDEN -->
+<div id="burden" class="band" style="background:var(--cream);">
+  <div class="inner">
+    <div class="sec-label reveal">Section 02</div>
+    <h2 class="sec-title reveal">Global <em>Burden</em></h2>
+    <p class="sec-lead reveal">Psoriasis affects millions worldwide with a significant and often undertreated prevalence across India, carrying substantial clinical and economic consequences.</p>
+    <div class="burden-stats">
+      <div class="stat-block reveal">
+        <div class="stat-label">Worldwide Prevalence</div>
+        <div class="stat-number">~100<span class="stat-unit"> M</span></div>
+        <div class="stat-sub">Approximately 100 million people worldwide live with psoriasis, making it one of the most prevalent immune-mediated skin disorders globally.</div>
+        <div class="stat-cite">J Invest Dermatol. 2026 Apr;146(4):1034–1045.e22</div>
+      </div>
+      <div class="stat-block amber reveal">
+        <div class="stat-label">Indian Prevalence</div>
+        <div class="stat-number">0.44–<span class="stat-unit">2.8%</span></div>
+        <div class="stat-sub">The prevalence in India ranges from 0.44% to 2.8%, with significant regional variation — representing a substantial and underappreciated public health burden.</div>
+        <div class="stat-cite">Indian J Dermatol Venereol Leprol 2010;76:595–601</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMORBIDITIES -->
+<div id="comorbidities" class="band" style="background:var(--warm-white);">
+  <div class="inner">
+    <div class="sec-label reveal">Section 03</div>
+    <h2 class="sec-title reveal">Clinical <em>Impact</em> &amp; Comorbidities</h2>
+    <p class="sec-lead reveal">The systemic inflammatory nature of psoriasis predisposes patients to a spectrum of serious comorbid conditions extending well beyond the skin.</p>
+    <div class="comorbidity-cards">
+      <div class="comorbidity-card reveal">
+        <span class="cc-icon">🦴</span>
+        <div class="cc-name">Psoriatic Arthritis</div>
+        <div class="cc-desc">Affects up to 30% of psoriasis patients. Causes progressive joint destruction and significant disability if untreated. Seronegative and frequently underdiagnosed in clinical practice.</div>
+        <span class="cc-badge">~30% of patients</span>
+      </div>
+      <div class="comorbidity-card reveal">
+        <span class="cc-icon">❤️</span>
+        <div class="cc-name">Cardiovascular Disease</div>
+        <div class="cc-desc">Chronic systemic inflammation accelerates atherosclerosis. Patients carry an independent elevated risk for myocardial infarction and stroke, beyond traditional cardiovascular risk factors.</div>
+        <span class="cc-badge">1.5× elevated risk</span>
+      </div>
+      <div class="comorbidity-card reveal">
+        <span class="cc-icon">⚖️</span>
+        <div class="cc-name">Metabolic Syndrome</div>
+        <div class="cc-desc">Strong association with obesity, insulin resistance, hypertension, and dyslipidemia. Shared pro-inflammatory pathways drive both conditions simultaneously and bidirectionally.</div>
+        <span class="cc-badge">2× higher prevalence</span>
+      </div>
+    </div>
+    <p class="cite reveal">Dermatologic Clinics, 33(1), 41–55.</p>
+  </div>
+</div>
+
+<!-- GUT–SKIN AXIS -->
+<div id="gutaxis" class="band" style="background:var(--charcoal);">
+  <div class="inner">
+    <div class="sec-label light reveal">Section 04</div>
+    <h2 class="sec-title on-dark reveal">The Gut–Skin <em>Axis</em></h2>
+    <p class="sec-lead on-dark reveal">An emerging therapeutic target: microbiota dysbiosis in the gut propagates systemic inflammation that ultimately manifests in the skin, offering an accessible novel intervention point.</p>
+    <div class="axis-flow reveal">
+      <div class="axis-node">
+        <span class="axis-icon">🦠</span>
+        <div class="axis-label">Gut Dysbiosis</div>
+        <div class="axis-sublabel">Reduced microbial diversity; imbalanced Bacteroidetes/Firmicutes ratio</div>
+      </div>
+      <div class="axis-arrow">→</div>
+      <div class="axis-node">
+        <span class="axis-icon">🔓</span>
+        <div class="axis-label">Leaky Gut</div>
+        <div class="axis-sublabel">Compromised intestinal barrier; increased mucosal permeability</div>
+      </div>
+      <div class="axis-arrow">→</div>
+      <div class="axis-node">
+        <span class="axis-icon">🔥</span>
+        <div class="axis-label">Systemic Inflammation</div>
+        <div class="axis-sublabel">LPS translocation; elevated pro-inflammatory cytokines systemically</div>
+      </div>
+      <div class="axis-arrow">→</div>
+      <div class="axis-node">
+        <span class="axis-icon">🧠</span>
+        <div class="axis-label">Immune Activation</div>
+        <div class="axis-sublabel">Th17/Th1 polarisation; IL-17 and IL-23 upregulation</div>
+      </div>
+      <div class="axis-arrow">→</div>
+      <div class="axis-node">
+        <span class="axis-icon">🩹</span>
+        <div class="axis-label">Skin Manifestation</div>
+        <div class="axis-sublabel">Keratinocyte hyperproliferation; plaque formation</div>
+      </div>
+    </div>
+    <div class="emerging-list">
+      <div class="emerging-item reveal">Probiotic supplementation targets gut microbiota dysbiosis — a key contributor to psoriasis pathogenesis and disease severity</div>
+      <div class="emerging-item reveal">Associated with reduction in psoriasis-like pathogenic features through microbiota restoration and gut barrier repair</div>
+      <div class="emerging-item reveal">Demonstrates anti-inflammatory effects by modulating the Th17/Treg balance and reducing circulating IL-17</div>
+      <div class="emerging-item reveal">Represents a novel adjunctive therapeutic strategy beyond conventional topical and systemic agents</div>
+    </div>
+    <p class="cite on-dark reveal">Int. J. Mol. Sci. 2023, 24, 11225. https://doi.org/10.3390/ijms241311225</p>
+  </div>
+</div>
+
+<!-- MECHANISMS -->
+<div id="mechanisms" class="band" style="background:var(--cream);">
+  <div class="inner">
+    <div class="sec-label reveal">Section 05</div>
+    <h2 class="sec-title reveal">Mechanisms &amp; <em>Benefits</em></h2>
+    <p class="sec-lead reveal">Probiotics exert multi-layered immunomodulatory and microbiota-restoring effects that are directly relevant to the pathogenesis of psoriasis.</p>
+    <div class="mechanism-grid">
+      <div class="mechanism-card reveal">
+        <div class="mc-num">01</div>
+        <div>
+          <div class="mc-title">Anti-Inflammatory Cytokine Modulation</div>
+          <div class="mc-text">Suppresses pro-inflammatory cytokines including IL-17, IL-23, and TNF-α while upregulating anti-inflammatory mediators such as IL-10 and TGF-β, restoring immune homeostasis along the gut–skin axis.</div>
+        </div>
+      </div>
+      <div class="mechanism-card reveal">
+        <div class="mc-num">02</div>
+        <div>
+          <div class="mc-title">Microbiota Diversity Restoration</div>
+          <div class="mc-text">Replenishes depleted beneficial bacteria and restores Bacteroidetes/Firmicutes balance, reversing the dysbiosis-driven immune activation that is closely linked to psoriasis flares and severity.</div>
+        </div>
+      </div>
+      <div class="mechanism-card reveal">
+        <div class="mc-num">03</div>
+        <div>
+          <div class="mc-title">Intestinal Barrier Reinforcement</div>
+          <div class="mc-text">Strengthens tight junction proteins (occludin, claudin) to reduce intestinal permeability and prevent LPS translocation into systemic circulation — a key upstream driver of cutaneous inflammation.</div>
+        </div>
+      </div>
+      <div class="mechanism-card reveal">
+        <div class="mc-num">04</div>
+        <div>
+          <div class="mc-title">Th17/Treg Balance Modulation</div>
+          <div class="mc-text">Shifts the Th17/Treg ratio toward regulatory T-cell dominance, dampening the pathological Th17-driven immune response that causes keratinocyte hyperproliferation in psoriatic plaques.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KEY STRAINS -->
+<div id="strains" class="band" style="background:var(--warm-white);">
+  <div class="inner">
+    <div class="sec-label reveal">Section 06</div>
+    <h2 class="sec-title reveal">Key Probiotic <em>Strains</em></h2>
+    <p class="sec-lead reveal">Specific bacterial strains have demonstrated efficacy in modulating the gut–skin axis and reducing psoriasis severity in clinical and preclinical studies.</p>
+    <div class="strains-grid">
+      <div class="strain-card reveal">
+        <div class="strain-num">01</div>
+        <div><div class="strain-genus">Lactiplantibacillus</div><div class="strain-name">L. plantarum IS-10506</div></div>
+      </div>
+      <div class="strain-card reveal">
+        <div class="strain-num">02</div>
+        <div><div class="strain-genus">Bifidobacterium</div><div class="strain-name">B. infantis 35624</div></div>
+      </div>
+      <div class="strain-card reveal">
+        <div class="strain-num">03</div>
+        <div><div class="strain-genus">Lactobacillus</div><div class="strain-name">L. paracasei</div></div>
+      </div>
+      <div class="strain-card reveal">
+        <div class="strain-num">04</div>
+        <div><div class="strain-genus">Lactobacillus</div><div class="strain-name">L. rhamnosus</div></div>
+      </div>
+      <div class="strain-card reveal">
+        <div class="strain-num">05</div>
+        <div><div class="strain-genus">Streptococcus</div><div class="strain-name">S. salivarius K-12</div></div>
+      </div>
+      <div class="strain-card reveal">
+        <div class="strain-num">06</div>
+        <div><div class="strain-genus">Bifidobacterium</div><div class="strain-name">B. longum</div></div>
+      </div>
+    </div>
+    <p class="cite reveal">Front Microbiol. 2020 Dec 15;11:589726.</p>
+  </div>
+</div>
+
+<!-- EVIDENCE -->
+<div id="evidence" class="band" style="background:var(--charcoal);">
+  <div class="inner">
+    <div class="sec-label light reveal">Section 07</div>
+    <h2 class="sec-title on-dark reveal">Clinical <em>Evidence</em></h2>
+    <p class="sec-lead on-dark reveal">Randomized controlled trials and meta-analyses consistently demonstrate adjunctive benefit of probiotic supplementation in plaque psoriasis management.</p>
+    <div class="evidence-tabs reveal">
+      <button class="etab active" onclick="showTrial(event,'rct1')">RCT — Probiotic vs Placebo</button>
+      <button class="etab" onclick="showTrial(event,'rct2')">Lactocare® Synbiotic RCT</button>
+      <button class="etab" onclick="showTrial(event,'meta')">Meta-Analysis (7 RCTs)</button>
+    </div>
+
+    <div class="trial-panel active" id="rct1">
+      <div class="trial-header">
+        <div><div class="th-label">Sample Size</div><div class="th-value">N = 90 Adults</div></div>
+        <div><div class="th-label">Duration</div><div class="th-value">12 Weeks</div></div>
+        <div><div class="th-label">Design</div><div class="th-value">Double-blind RCT</div></div>
+      </div>
+      <div class="trial-body">
+        <div class="trial-outcome">Patients with plaque psoriasis were randomized to receive <em>Bifidobacterium longum, B. lactis</em>, and <em>Lactobacillus rhamnosus</em> or placebo alongside standard topical therapy (betamethasone + calcipotriol for PASI ≥6; mometasone for PASI &lt;6). The probiotic group showed a significantly higher PASI 75 response rate and a substantially lower relapse rate compared to placebo.</div>
+        <div class="trial-bars">
+          <div>
+            <div class="tbar-header"><span>PASI 75 Response Rate</span><span style="color:var(--emerald-light);">33.6% vs 23.6% (Placebo)</span></div>
+            <div class="tbar-track"><div class="tbar-fill fill-emerald" style="width:0%" data-target="67"></div></div>
+            <div class="tbar-sub">Statistically significant improvement in the probiotic arm</div>
+          </div>
+          <div>
+            <div class="tbar-header"><span>Relapse Rate</span><span style="color:var(--amber-light);">32.2% (Probiotic) vs 48.1% (Placebo)</span></div>
+            <div class="tbar-track"><div class="tbar-fill fill-amber" style="width:0%" data-target="33"></div></div>
+            <div class="tbar-sub">~33% lower relapse rate in the probiotic group</div>
+          </div>
+        </div>
+        <div class="trial-cite">Acta Derm Venereol 2019; 99: 1078–1084 · The Lancet Gastroenterology &amp; Hepatology, 3(8), 537–547.</div>
+      </div>
+    </div>
+
+    <div class="trial-panel" id="rct2">
+      <div class="trial-header">
+        <div><div class="th-label">Sample Size</div><div class="th-value">N = 52 Patients</div></div>
+        <div><div class="th-label">Duration</div><div class="th-value">12 Weeks</div></div>
+        <div><div class="th-label">Design</div><div class="th-value">Synbiotic RCT</div></div>
+      </div>
+      <div class="trial-body">
+        <div class="trial-outcome">Patients received Lactocare® synbiotic (oral, twice daily) plus topical hydrocortisone versus placebo plus hydrocortisone. After 12 weeks, the synbiotic group showed significant reductions across all three primary outcomes: PASI score, VAS, and DLQI. All patients in the treatment group demonstrated measurable clinical improvement.</div>
+        <div class="trial-bars">
+          <div>
+            <div class="tbar-header"><span>PASI Score Reduction</span><span style="color:var(--emerald-light);">Significant vs Placebo</span></div>
+            <div class="tbar-track"><div class="tbar-fill fill-emerald" style="width:0%" data-target="72"></div></div>
+          </div>
+          <div>
+            <div class="tbar-header"><span>DLQI Improvement</span><span style="color:var(--emerald-light);">100% responders in treatment arm</span></div>
+            <div class="tbar-track"><div class="tbar-fill fill-emerald" style="width:0%" data-target="86"></div></div>
+          </div>
+          <div>
+            <div class="tbar-header"><span>VAS Score Improvement</span><span style="color:var(--amber-light);">Significant reduction</span></div>
+            <div class="tbar-track"><div class="tbar-fill fill-amber" style="width:0%" data-target="68"></div></div>
+          </div>
+        </div>
+        <div class="trial-cite">Dermatol Res Pract. 2022 Oct 7;2022:4549134.</div>
+      </div>
+    </div>
+
+    <div class="trial-panel" id="meta">
+      <div class="trial-header">
+        <div><div class="th-label">Studies Included</div><div class="th-value">7 RCTs</div></div>
+        <div><div class="th-label">Total Patients</div><div class="th-value">N = 400</div></div>
+        <div><div class="th-label">Design</div><div class="th-value">Systematic Review + Meta-analysis</div></div>
+      </div>
+      <div class="trial-body">
+        <div class="trial-outcome">A systematic review and meta-analysis pooling 7 RCTs (n=400) evaluated oral probiotic therapy — primarily <em>Lactobacillus</em> and <em>Bifidobacterium</em> strains — as an adjunct to standard treatment. Results demonstrated consistent anti-inflammatory and clinical benefits across all included trials with a highly favourable safety profile. Authors concluded probiotics represent a promising adjunct, though larger trials are still needed.</div>
+        <div class="trial-bars">
+          <div>
+            <div class="tbar-header"><span>Overall PASI Improvement vs Placebo</span><span style="color:var(--emerald-light);">Statistically significant (pooled)</span></div>
+            <div class="tbar-track"><div class="tbar-fill fill-emerald" style="width:0%" data-target="74"></div></div>
+          </div>
+          <div>
+            <div class="tbar-header"><span>Safety Profile</span><span style="color:var(--emerald-light);">Highly favourable</span></div>
+            <div class="tbar-track"><div class="tbar-fill fill-emerald" style="width:0%" data-target="92"></div></div>
+            <div class="tbar-sub">No serious adverse events attributable to probiotics across all 7 included trials</div>
+          </div>
+        </div>
+        <div class="trial-cite">Front Med (Lausanne). 2024 Sep 6;11:1448626.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORMULATIONS -->
+<div id="formulations" class="band" style="background:var(--cream);">
+  <div class="inner">
+    <div class="sec-label reveal">Section 08</div>
+    <h2 class="sec-title reveal">Marketed <em>Formulations</em></h2>
+    <p class="sec-lead reveal">Several clinically studied and commercially available probiotic formulations are used adjunctively in inflammatory skin disorders.</p>
+    <div class="formulation-grid">
+      <div class="form-card reveal">
+        <div class="form-logo">L</div>
+        <div class="form-name">Lactocare®</div>
+        <div class="form-type">Synbiotic</div>
+        <div class="form-strains">Multi-strain Lactobacillus + prebiotic fibre; twice daily; studied in psoriasis RCT</div>
+      </div>
+      <div class="form-card reveal">
+        <div class="form-logo">E</div>
+        <div class="form-name">Econorm®</div>
+        <div class="form-type">Probiotic</div>
+        <div class="form-strains"><em>Saccharomyces boulardii</em> — immune modulator with established gut barrier support</div>
+      </div>
+      <div class="form-card reveal">
+        <div class="form-logo">V</div>
+        <div class="form-name">Vizylac®</div>
+        <div class="form-type">Multi-strain</div>
+        <div class="form-strains"><em>L. acidophilus, B. longum, S. thermophilus</em> combination probiotic</div>
+      </div>
+      <div class="form-card reveal">
+        <div class="form-logo">B</div>
+        <div class="form-name">Bifilac®</div>
+        <div class="form-type">Multi-strain</div>
+        <div class="form-strains"><em>L. sporogenes, B. mesentericus, Clostridium butyricum</em> combination</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div id="summary" class="band" style="background:var(--emerald);">
+  <div class="inner">
+    <div class="sec-label light reveal">Section 09</div>
+    <h2 class="sec-title on-dark reveal">Key <em>Takeaways</em></h2>
+    <div class="summary-grid">
+      <div class="summary-col reveal">
+        <div class="summary-col-title">📌 Understanding Psoriasis</div>
+        <ul class="summary-list">
+          <li><span class="icon">✦</span><span>Psoriasis is a <strong style="color:#fff;">systemic inflammatory disease</strong>, not merely a cutaneous condition</span></li>
+          <li><span class="icon">✦</span><span>Driven by immune dysregulation — particularly IL-17, IL-23, and TNF-α signalling pathways</span></li>
+          <li><span class="icon">✦</span><span>Carries significant comorbidity burden: psoriatic arthritis, cardiovascular disease, metabolic syndrome</span></li>
+          <li><span class="icon">✦</span><span>Affects ~100 million globally; 0.44–2.8% in India — often undertreated</span></li>
+        </ul>
+      </div>
+      <div class="summary-col reveal">
+        <div class="summary-col-title">🌿 Probiotics as Adjunct Therapy</div>
+        <ul class="summary-list">
+          <li><span class="icon">✦</span><span>Current therapies have meaningful limitations: high cost, safety concerns, relapse rates</span></li>
+          <li><span class="icon">✦</span><span>Gut–skin axis dysbiosis plays a crucial mechanistic role in disease pathogenesis and severity</span></li>
+          <li><span class="icon">✦</span><span>Probiotics restore microbiota balance, reduce systemic inflammation, modulate Th17/Treg ratio</span></li>
+          <li><span class="icon">✦</span><span>RCTs and meta-analyses support adjunctive benefits — larger trials needed for definitive validation</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="conclusion-banner reveal">
+      <div class="cb-title">A Promising Frontier in Dermatology</div>
+      <div class="cb-text">Probiotic therapy represents a scientifically grounded, well-tolerated, and cost-accessible adjunct to conventional psoriasis management. As our understanding of the gut–skin axis deepens, targeted microbiota modulation may transform the therapeutic landscape for this chronic systemic condition. Further large-scale, well-designed RCTs are essential to establish standardised protocols and validate these promising findings for routine clinical adoption.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Probiotics in Psoriasis: Exploring Immune Modulation Through the Gut–Skin Axis &nbsp;·&nbsp; Prasad Shinde &nbsp;·&nbsp; Clinical Review
+</footer>
+
+<script>
+  // Floating cells
+  const container = document.getElementById('cells');
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('div');
+    el.className = 'cell';
+    const size = Math.random() * 60 + 18;
+    el.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;animation-delay:${Math.random()*14}s;animation-duration:${Math.random()*10+13}s;`;
+    container.appendChild(el);
+  }
+
+  // Tab switching
+  function showTrial(e, id) {
+    document.querySelectorAll('.trial-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.etab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    e.target.classList.add('active');
+    setTimeout(animateBars, 80);
+  }
+
+  function animateBars() {
+    document.querySelectorAll('.trial-panel.active .tbar-fill').forEach(b => {
+      b.style.width = (b.dataset.target || 50) + '%';
+    });
+  }
+
+  // Scroll reveal
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const siblings = [...(el.parentElement?.querySelectorAll('.reveal') || [el])];
+      setTimeout(() => {
+        el.classList.add('visible');
+        if (el.closest('#evidence')) animateBars();
+      }, siblings.indexOf(el) * 75);
+      obs.unobserve(el);
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  setTimeout(animateBars, 400);
+</script>
+</body>
+</html>
